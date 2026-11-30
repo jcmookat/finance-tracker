@@ -2,7 +2,7 @@ import { z, ZodType } from 'zod';
 import { signUpFormSchema } from '@/lib/validators/user';
 import { FieldPath, Control } from 'react-hook-form';
 import { DefaultSession } from 'next-auth';
-import { LucideIcon } from 'lucide-react';
+import { LucideIconComponent } from '@/lib/utils/iconHelpers';
 
 // Base type for form field props
 export type BaseFormFieldProps<TSchema extends ZodType> = {
@@ -12,7 +12,7 @@ export type BaseFormFieldProps<TSchema extends ZodType> = {
 	description?: string;
 	inputType?: string;
 	disabled?: boolean;
-	dataArr?: Array<{ label: string; value: string; icon?: LucideIcon }>;
+	dataArr?: Array<{ label: string; value: string; icon?: LucideIconComponent }>;
 	disabledLabel?: string;
 	enabledLabel?: string;
 	clearable?: boolean;
