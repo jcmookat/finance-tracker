@@ -1,4 +1,5 @@
 import * as LucideIcons from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export type LucideIconComponent = React.ComponentType<{ className?: string }>;
 
@@ -12,7 +13,10 @@ function EmojiIcon({
 	className?: string;
 }) {
 	return (
-		<span className={className} role='img' aria-label={label}>
+		<span
+			className={cn('inline-flex items-center justify-center', className)}
+			role='img'
+			aria-label={label}>
 			{emoji}
 		</span>
 	);
