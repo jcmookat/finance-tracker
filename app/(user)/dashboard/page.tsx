@@ -6,6 +6,7 @@ import CreateTransactionButtons from '@/components/form/transaction-buttons';
 import { type ReactElement } from 'react';
 import DashboardClient from './dashboard-client';
 import DashboardStats from './dashboard-stats';
+import DashboardAnnualSummary from './dashboard-annual-summary';
 import BudgetStatus from './budget-status';
 import { ChartEntry } from '@/types';
 import {
@@ -75,6 +76,11 @@ export default async function ProfilePage(): Promise<ReactElement> {
 				</div>
 				<CreateTransactionButtons />
 			</div>
+			<DashboardAnnualSummary
+				transactions={transactions}
+				initialMonth={month}
+				initialYear={year}
+			/>
 			<DashboardStats
 				totalIncome={totalIncome}
 				totalExpense={totalExpense}
