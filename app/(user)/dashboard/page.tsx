@@ -76,15 +76,15 @@ export default async function ProfilePage(): Promise<ReactElement> {
 				</div>
 				<CreateTransactionButtons />
 			</div>
-			<DashboardAnnualSummary
-				transactions={transactions}
-				initialMonth={month}
-				initialYear={year}
-			/>
 			<DashboardStats
 				totalIncome={totalIncome}
 				totalExpense={totalExpense}
 				netIncome={netIncome}
+			/>
+			<DashboardAnnualSummary
+				transactions={transactions}
+				initialMonth={month}
+				initialYear={year}
 			/>
 			<BudgetStatus
 				categories={userCategories}
