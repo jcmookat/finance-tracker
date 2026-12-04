@@ -10,6 +10,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select';
 import { getCurrentMonthAndYear } from '@/lib/utils/dateHelpers';
+import { cn } from '@/lib/utils';
 
 interface MonthYearPickerProps {
 	initialMonth: number;
@@ -68,7 +69,11 @@ export default function MonthYearPicker({
 			)}
 
 			<Select value={String(year)} onValueChange={handleYearChange}>
-				<SelectTrigger className='w-[calc(50%-8px)] md:w-[180px]'>
+				<SelectTrigger
+					className={cn(
+						withMonth ? 'w-[calc(50%-8px)]' : 'w-full',
+						'md:w-[180px]',
+					)}>
 					<SelectValue placeholder='Select a month' />
 				</SelectTrigger>
 				<SelectContent>
