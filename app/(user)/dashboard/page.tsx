@@ -91,13 +91,13 @@ export default async function ProfilePage(): Promise<ReactElement> {
 				totalExpense={totalExpense}
 				netIncome={netIncome}
 				monthTotal={monthTotal}
-				lastMonthTotal={lastMonthTotal}
-			/>
-			<DashboardAnnualSummary
-				transactions={transactions}
-				initialMonth={month}
-				initialYear={year}
-			/>
+				lastMonthTotal={lastMonthTotal}>
+				<DashboardAnnualSummary
+					transactions={transactions}
+					initialMonth={month}
+					initialYear={year}
+				/>
+			</DashboardStats>
 			<BudgetStatus
 				categories={userCategories}
 				monthlySpendByCategory={monthlySpendByCategory}

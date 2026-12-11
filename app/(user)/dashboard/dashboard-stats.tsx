@@ -1,3 +1,4 @@
+import { type ReactNode } from 'react';
 import { Card } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/utils/formatHelpers';
 import { cn } from '@/lib/utils';
@@ -10,12 +11,14 @@ export default function DashboardStats({
 	netIncome,
 	monthTotal,
 	lastMonthTotal,
+	children,
 }: {
 	totalIncome: number;
 	totalExpense: number;
 	netIncome: number;
 	monthTotal: number;
 	lastMonthTotal: number;
+	children?: ReactNode;
 }) {
 	const isPositive = netIncome >= 0;
 	const isMonthPositive = monthTotal >= 0;
@@ -112,6 +115,7 @@ export default function DashboardStats({
 					/>
 				</div>
 			</Card>
+			{children}
 			<div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
 				{stats.map((stat) => (
 					<Card key={stat.key} className='p-4'>
