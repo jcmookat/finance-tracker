@@ -65,6 +65,16 @@ export default async function ProfilePage(): Promise<ReactElement> {
 	);
 	const monthTotal = calculateTotal(thisMonthTransactions, 'ALL');
 
+	const lastMonth = month === 1 ? 12 : month - 1;
+	const lastMonthYear = month === 1 ? year - 1 : year;
+	const lastMonthTransactions = transactions.filter((t) => {
+		const date = new Date(t.transactionDate);
+		return (
+			date.getMonth() + 1 === lastMonth && date.getFullYear() === lastMonthYear
+		);
+	});
+	const lastMonthTotal = calculateTotal(lastMonthTransactions, 'ALL');
+
 	return (
 		<div className='flex flex-col gap-6'>
 			<div className='flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-between'>
@@ -81,6 +91,7 @@ export default async function ProfilePage(): Promise<ReactElement> {
 				totalExpense={totalExpense}
 				netIncome={netIncome}
 				monthTotal={monthTotal}
+				lastMonthTotal={lastMonthTotal}
 			/>
 			<DashboardAnnualSummary
 				transactions={transactions}

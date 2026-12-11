@@ -9,14 +9,17 @@ export default function DashboardStats({
 	totalExpense,
 	netIncome,
 	monthTotal,
+	lastMonthTotal,
 }: {
 	totalIncome: number;
 	totalExpense: number;
 	netIncome: number;
 	monthTotal: number;
+	lastMonthTotal: number;
 }) {
 	const isPositive = netIncome >= 0;
 	const isMonthPositive = monthTotal >= 0;
+	const isLastMonthPositive = lastMonthTotal >= 0;
 	const TrendIcon = isPositive ? TrendingUp : TrendingDown;
 	const motivationalMessage = isPositive
 		? 'Keep it up — your net worth is growing!'
@@ -90,22 +93,41 @@ export default function DashboardStats({
 					/>
 				</div>
 			</Card>
+			<Card className='p-4'>
+				<div className='flex items-center justify-between gap-4'>
+					<div>
+						<p className='text-xs text-muted-foreground'>Last Month</p>
+						<p
+							className={cn(
+								'mt-0.5 text-lg font-semibold',
+								isLastMonthPositive ? 'text-secondary' : 'text-destructive',
+							)}>
+							{isLastMonthPositive ? '+' : '-'}
+							{formatCurrency(Math.abs(lastMonthTotal))}
+						</p>
+					</div>
+					<MoodCharacter
+						mood={isLastMonthPositive ? 'happy' : 'angry'}
+						className='h-9 w-9 shrink-0'
+					/>
+				</div>
+			</Card>
 			<div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
 				{stats.map((stat) => (
-					<Card key={stat.key} className='p-6'>
-						<div className='flex items-center justify-between'>
+					<Card key={stat.key} className='p-4'>
+						<div className='flex items-center justify-between gap-4'>
 							<div>
-								<p className='text-sm text-muted-foreground'>{stat.label}</p>
-								<p className={cn('mt-1 text-2xl font-bold', stat.valueClass)}>
+								<p className='text-xs text-muted-foreground'>{stat.label}</p>
+								<p className={cn('mt-0.5 text-lg font-semibold', stat.valueClass)}>
 									{stat.value}
 								</p>
 							</div>
 							<div
 								className={cn(
-									'rounded-full p-3 ring-4 ring-background/60 transition-transform duration-200 hover:scale-110',
+									'rounded-full p-2 ring-4 ring-background/60 transition-transform duration-200 hover:scale-110',
 									stat.iconClass,
 								)}>
-								<stat.icon className='h-5 w-5' />
+								<stat.icon className='h-4 w-4' />
 							</div>
 						</div>
 					</Card>
