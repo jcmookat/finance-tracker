@@ -52,18 +52,18 @@ export default async function ProfilePage(): Promise<ReactElement> {
 
 	const userCategories = await getCategoriesByUserId(userId);
 	const { month, year } = getCurrentMonthAndYear();
-	const thisMonthExpenses = transactions.filter((t) => {
+	const thisMonthTransactions = transactions.filter((t) => {
 		const date = new Date(t.transactionDate);
-		return (
-			t.type === 'EXPENSE' &&
-			date.getMonth() + 1 === month &&
-			date.getFullYear() === year
-		);
+		return date.getMonth() + 1 === month && date.getFullYear() === year;
 	});
+	const thisMonthExpenses = thisMonthTransactions.filter(
+		(t) => t.type === 'EXPENSE',
+	);
 	const monthlySpendByCategory = getTotalsByKey(
 		thisMonthExpenses,
 		'categoryName',
 	);
+	const monthTotal = calculateTotal(thisMonthTransactions, 'ALL');
 
 	return (
 		<div className='flex flex-col gap-6'>
@@ -80,6 +80,7 @@ export default async function ProfilePage(): Promise<ReactElement> {
 				totalIncome={totalIncome}
 				totalExpense={totalExpense}
 				netIncome={netIncome}
+				monthTotal={monthTotal}
 			/>
 			<DashboardAnnualSummary
 				transactions={transactions}

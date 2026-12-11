@@ -2,17 +2,21 @@ import { Card } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/utils/formatHelpers';
 import { cn } from '@/lib/utils';
 import { ArrowDownRight, ArrowUpRight, TrendingDown, TrendingUp } from 'lucide-react';
+import MoodCharacter from '@/components/mood-character';
 
 export default function DashboardStats({
 	totalIncome,
 	totalExpense,
 	netIncome,
+	monthTotal,
 }: {
 	totalIncome: number;
 	totalExpense: number;
 	netIncome: number;
+	monthTotal: number;
 }) {
 	const isPositive = netIncome >= 0;
+	const isMonthPositive = monthTotal >= 0;
 	const TrendIcon = isPositive ? TrendingUp : TrendingDown;
 	const motivationalMessage = isPositive
 		? 'Keep it up — your net worth is growing!'
@@ -65,6 +69,25 @@ export default function DashboardStats({
 					<div className='shrink-0 rounded-full bg-white/30 p-4 dark:bg-white/15'>
 						<TrendIcon className='h-8 w-8 text-white dark:text-primary-foreground' />
 					</div>
+				</div>
+			</Card>
+			<Card className='p-6'>
+				<div className='flex items-center justify-between gap-4'>
+					<div>
+						<p className='text-sm text-muted-foreground'>This Month</p>
+						<p
+							className={cn(
+								'mt-1 text-2xl font-bold',
+								isMonthPositive ? 'text-secondary' : 'text-destructive',
+							)}>
+							{isMonthPositive ? '+' : '-'}
+							{formatCurrency(Math.abs(monthTotal))}
+						</p>
+					</div>
+					<MoodCharacter
+						mood={isMonthPositive ? 'happy' : 'angry'}
+						className='h-14 w-14 shrink-0'
+					/>
 				</div>
 			</Card>
 			<div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
