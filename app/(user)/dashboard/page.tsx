@@ -2,11 +2,14 @@ import { Metadata } from 'next';
 import { auth } from '@/auth';
 import { getTransactionsByUserId } from '@/lib/data/transaction';
 import { getCategoriesByUserId } from '@/lib/data/category';
+import { getUserSavingsGoal } from '@/lib/data/user';
 import CreateTransactionButtons from '@/components/form/transaction-buttons';
 import { type ReactElement } from 'react';
 import DashboardClient from './dashboard-client';
 import DashboardStats from './dashboard-stats';
 import DashboardAnnualSummary from './dashboard-annual-summary';
+import DashboardCategoryBreakdown from './dashboard-category-breakdown';
+import DashboardSavingsGoal from './dashboard-savings-goal';
 import BudgetStatus from './budget-status';
 import { ChartEntry } from '@/types';
 import {
@@ -64,6 +67,9 @@ export default async function ProfilePage(): Promise<ReactElement> {
 		'categoryName',
 	);
 	const monthTotal = calculateTotal(thisMonthTransactions, 'ALL');
+	const thisMonthIncome = calculateTotal(thisMonthTransactions, 'INCOME');
+	const thisMonthExpense = calculateTotal(thisMonthTransactions, 'EXPENSE');
+	const savingsGoal = await getUserSavingsGoal(userId);
 
 	const lastMonth = month === 1 ? 12 : month - 1;
 	const lastMonthYear = month === 1 ? year - 1 : year;
@@ -98,8 +104,16 @@ export default async function ProfilePage(): Promise<ReactElement> {
 					initialYear={year}
 				/>
 			</DashboardStats>
+			<DashboardSavingsGoal
+				initialGoal={savingsGoal}
+				thisMonthIncome={thisMonthIncome}
+				thisMonthExpense={thisMonthExpense}
+			/>
 			<BudgetStatus
 				categories={userCategories}
+				monthlySpendByCategory={monthlySpendByCategory}
+			/>
+			<DashboardCategoryBreakdown
 				monthlySpendByCategory={monthlySpendByCategory}
 			/>
 			<DashboardClient chartData={chartData} transactions={transactions} />

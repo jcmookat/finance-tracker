@@ -249,3 +249,24 @@ export async function updateBudgetPercentages(
     return { success: false, message: formatError(error) };
   }
 }
+
+// Save the signed-in user's fixed monthly savings goal
+export async function updateSavingsGoal(monthlySavingsGoal: number | null) {
+  try {
+    const session = await auth();
+    if (!session?.user?.id) {
+      return { success: false, message: 'Not authenticated' };
+    }
+
+    await prisma.user.update({
+      where: { id: session.user.id },
+      data: { monthlySavingsGoal },
+    });
+
+    revalidatePath('/dashboard');
+
+    return { success: true, message: 'Savings goal updated' };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}

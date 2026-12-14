@@ -21,3 +21,13 @@ export async function getUserBudgetPreferences(userId: string) {
     savingsPercent: user?.savingsPercent ?? 35,
   };
 }
+
+// Get a user's fixed monthly savings goal (null = not set yet)
+export async function getUserSavingsGoal(userId: string) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { monthlySavingsGoal: true },
+  });
+
+  return user?.monthlySavingsGoal ? Number(user.monthlySavingsGoal) : null;
+}

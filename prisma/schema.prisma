@@ -21,6 +21,9 @@ model User {
   role                    String        @default("user")
   rewardPercent           Int           @default(5)
   savingsPercent          Int           @default(35)
+  // Fixed monthly savings target in the user's currency (e.g. 150000 yen).
+  // Null = not set; the dashboard Savings Goal card is hidden until set.
+  monthlySavingsGoal      Decimal?      @db.Decimal(10, 2)
   createdAt               DateTime      @default(now()) @db.Timestamp(6)
   updatedAt               DateTime      @updatedAt
   account                 Account[]
